@@ -1,273 +1,304 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Adminku hboard</title>
-    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>ADMINku | Login & Dashboard</title>
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/skin-blue.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/css/skins/skin-blue.min.css">
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
-
-    <style>
-    .radio-inline {
-        margin-right: 15px;
+  <style>
+    .radio-inline { margin-right: 15px; }
+    .form-group label span { color: red; }
+    
+    /* Mengatur latar belakang halaman login khas AdminLTE */
+    .login-box-bg {
+      background-color: #d2d6de;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 0;
     }
-
-    .form-group label span {
-        color: red;
-    }
-
-    /* Menyembunyikan halaman input secara default saat pertama dibuka */
-    #halaman-input {
-        display: none;
-    }
-    </style>
+  </style>
 </head>
+<body class="hold-transition login-box-bg"> <div id="wrapper-login" class="login-box" style="margin: 0;">
+    <div class="login-logo">
+      <a href="#"><b>ADMIN</b>ku</a>
+    </div>
+    
+    <div class="login-box-body" style="border-radius: 6px; box-shadow: 0 4px 15px rgba(0,0,0,0.15);">
+      <p class="login-box-msg">Silakan masuk untuk memulai sesi Anda</p>
 
-<body class="hold-transition skin-blue sidebar-mini">
-    <div class="wrapper">
-
-        <header class="main-header">
-            <a href="#" class="logo">
-                <span class="logo-mini"><b>A</b>K</span>
-                <span class="logo-lg"><b>Admin</b>ku<span></a>
-            <nav class="navbar navbar-static-top">
-                <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
-                    <span class="sr-only">Toggle navigation</span>
-                </a>
-                <div class="navbar-custom-menu">
-                    <ul class="nav navbar-nav">
-                        <li class="dropdown user user-menu">
-                            <a href="#">
-                                <i class="fa fa-user-circle"></i>
-                                <span class="hidden-xs">Suherlin</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-        </header>
-
-        <aside class="main-sidebar">
-            <section class="sidebar">
-                <div class="user-panel">
-                    <div class="pull-left image">
-                        <img src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/img/user2-160x160.jpg"
-                            class="img-circle" alt="User Image">
-                    </div>
-                    <div class="pull-left info">
-                        <p>Suherlin</p>
-                        <a href="#"><i class="fa fa-circle text-success"></i> Online</a>
-                    </div>
-                </div>
-
-                <ul class="sidebar-menu" data-widget="tree">
-                    <li class="header">MAIN NAVIGATION</li>
-                    <li id="menu-dashboard" class="active">
-                        <a href="#" onclick="bukaHalaman('tampil')">
-                            <i class="fa fa-dashboard"></i> <span>Dashboard</span>
-                        </a>
-                    </li>
-                    <li id="menu-tampil">
-                        <a href="#" onclick="bukaHalaman('tampil')">
-                            <i class="fa fa-table"></i> <span>Tampil Data</span>
-                        </a>
-                    </li>
-                    <li id="menu-input">
-                        <a href="#" onclick="bukaHalaman('input')">
-                            <i class="fa fa-edit"></i> <span>Tambah Data</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#">
-                            <i class="fa fa-sign-out"></i> <span>Logout</span>
-                        </a>
-                    </li>
-                </ul>
-            </section>
-        </aside>
-
-        <div class="content-wrapper">
-
-            <div id="halaman-tampil">
-                <section class="content-header">
-                    <h1>Selamat Datang <small>di Website Administrator DASHBOARD</small></h1>
-                    <ol class="breadcrumb">
-                        <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-                        <li class="active">Dashboard</li>
-                    </ol>
-                </section>
-
-                <section class="content">
-                    <div class="row">
-                        <div class="col-xs-12">
-                            <div class="box box-primary">
-                                <div class="box-header with-border">
-                                    <button onclick="bukaHalaman('input')" class="btn btn-primary btn-sm"><i
-                                            class="fa fa-plus"></i> Tambah Anggota</button>
-                                </div>
-                                <div class="box-body">
-                                    <table class="table table-bordered table-hover table-striped">
-                                        <thead>
-                                            <tr>
-                                                <th style="width: 40px; text-align: center;">No</th>
-                                                <th>Nama Lengkap</th>
-                                                <th>Alamat Email</th>
-                                                <th>Status Jabatan</th>
-                                                <th style="width: 80px; text-align: center;">Aksi</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td style="text-align: center;">1</td>
-                                                <td>Aris Budiman</td>
-                                                <td>aris.budiman@company.id</td>
-                                                <td>Project Manager</td>
-                                                <td style="text-align: center;">
-                                                    <a href="#" class="btn btn-warning btn-xs"><i
-                                                            class="fa fa-edit"></i></a>
-                                                    <a href="#" class="btn btn-danger btn-xs"><i
-                                                            class="fa fa-trash"></i></a>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td style="text-align: center;">2</td>
-                                                <td>Citra Lestari</td>
-                                                <td>citra.lestari@techmail.com</td>
-                                                <td>System Analyst</td>
-                                                <td style="text-align: center;">
-                                                    <a href="#" class="btn btn-warning btn-xs"><i
-                                                            class="fa fa-edit"></i></a>
-                                                    <a href="#" class="btn btn-danger btn-xs"><i
-                                                            class="fa fa-trash"></i></a>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td style="text-align: center;">3</td>
-                                                <td>Dimas Prabowo</td>
-                                                <td>dimas.prabowo@workspace.net</td>
-                                                <td>DevOps Engineer</td>
-                                                <td style="text-align: center;">
-                                                    <a href="#" class="btn btn-warning btn-xs"><i
-                                                            class="fa fa-edit"></i></a>
-                                                    <a href="#" class="btn btn-danger btn-xs"><i
-                                                            class="fa fa-trash"></i></a>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
-
-            <div id="halaman-input">
-                <section class="content-header">
-                    <h1>Input Data Pengunjung <small>Tambah Data Baru</small></h1>
-                    <ol class="breadcrumb">
-                        <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
-                        <li class="active">Tambah Data</li>
-                    </ol>
-                </section>
-
-                <section class="content">
-                    <div class="row">
-                        <div class="col-md-6 col-xs-12">
-                            <div class="box box-primary">
-                                <div class="box-header with-border">
-                                    <h3 class="box-title">Form Anggota</h3>
-                                </div>
-                                <form role="form" onsubmit="event.preventDefault(); bukaHalaman('tampil');">
-                                    <div class="box-body">
-                                        <div class="form-group">
-                                            <label>Nama <span>*</span></label>
-                                            <input type="text" class="form-control" placeholder="Masukkan nama"
-                                                required>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Gender <span>*</span></label><br>
-                                            <label class="radio-inline"><input type="radio" name="gender" required>
-                                                Laki-laki</label>
-                                            <label class="radio-inline"><input type="radio" name="gender">
-                                                Perempuan</label>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Tanggal Lahir <span>*</span></label>
-                                            <input type="date" class="form-control" required>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Agama <span>*</span></label>
-                                            <select class="form-control" required>
-                                                <option value="" selected disabled>-- Pilih Agama --</option>
-                                                <option>Islam</option>
-                                                <option>Kristen</option>
-                                                <option>Katolik</option>
-                                                <option>Hindu</option>
-                                                <option>Buddha</option>
-                                            </select>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Alamat <span>*</span></label>
-                                            <textarea class="form-control" rows="3" placeholder="Masukkan alamat"
-                                                required></textarea>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Email <span>*</span></label>
-                                            <input type="email" class="form-control" placeholder="Masukkan email"
-                                                required>
-                                        </div>
-                                    </div>
-                                    <div class="box-footer">
-                                        <button type="submit" class="btn btn-primary">Simpan</button>
-                                        <button type="reset" class="btn btn-default">Reset</button>
-                                        <button type="button" onclick="bukaHalaman('tampil')"
-                                            class="btn btn-success pull-right">Lihat Data</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
-
+      <form onsubmit="event.preventDefault(); aksiLogin();">
+        <div class="form-group has-feedback">
+          <input type="text" id="input-username" class="form-control" placeholder="Masukkan Username (Bebas)" required>
+          <span class="glyphicon glyphicon-user form-control-feedback"></span>
         </div>
+        <div class="form-group has-feedback">
+          <input type="password" id="input-password" class="form-control" placeholder="Masukkan Password (Bebas)" required>
+          <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+        </div>
+        <div class="row">
+          <div class="col-xs-12">
+            <button type="submit" class="btn btn-primary btn-block btn-flat" style="font-weight: bold; border-radius: 3px;">Sign In / Masuk</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 
-        <footer class="main-footer">
-            <div class="pull-right hidden-xs"><b>Version</b> 2.4.5</div>
-            <strong>Copyright &copy; 2026 <a href="#">Sistem Informasi</a>.</strong> All rights reserved.
-        </footer>
+
+  <div id="wrapper-dashboard" class="wrapper" style="display: none; width: 100%;">
+
+    <header class="main-header">
+      <a href="#" class="logo">
+        <span class="logo-mini"><b>A</b>K</span>
+        <span class="logo-lg"><b>ADMIN</b>ku</span>
+      </a>
+      <nav class="navbar navbar-static-top">
+        <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
+          <span class="sr-only">Toggle navigation</span>
+        </a>
+        <div class="navbar-custom-menu">
+          <ul class="nav navbar-nav">
+            <li class="dropdown user user-menu">
+              <a href="#">
+                <i class="fa fa-user-circle"></i>
+                <span id="nama-user-top" class="hidden-xs">Suherlin</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <aside class="main-sidebar">
+      <section class="sidebar">
+        <div class="user-panel">
+          <div class="pull-left image">
+            <img src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/img/user2-160x160.jpg" class="img-circle" alt="User Image">
+          </div>
+          <div class="pull-left info">
+            <p id="nama-user-side">Suherlin</p>
+            <a href="#"><i class="fa fa-circle text-success"></i> Online</a>
+          </div>
+        </div>
+        
+        <ul class="sidebar-menu" data-widget="tree">
+          <li class="header">MAIN NAVIGATION</li>
+          <li id="m-dashboard" class="active">
+            <a href="#" onclick="pindahKonten('tampil')">
+              <i class="fa fa-dashboard"></i> <span>Dashboard</span>
+            </a>
+          </li>
+          <li id="m-tampil">
+            <a href="#" onclick="pindahKonten('tampil')">
+              <i class="fa fa-table"></i> <span>Tampil Data</span>
+            </a>
+          </li>
+          <li id="m-input">
+            <a href="#" onclick="pindahKonten('input')">
+              <i class="fa fa-edit"></i> <span>Tambah Data</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" onclick="aksiLogout()">
+              <i class="fa fa-sign-out" style="color: #ff4d4d;"></i> <span style="color: #ff4d4d; font-weight: bold;">Logout</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </aside>
+
+    <div class="content-wrapper">
+
+      <div id="konten-tampil">
+        <section class="content-header">
+          <h1>Selamat Datang <small>di Website Administrator DASHBOARD</small></h1>
+          <ol class="breadcrumb">
+            <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
+            <li class="active">Dashboard</li>
+          </ol>
+        </section>
+
+        <section class="content">
+          <div class="row">
+            <div class="col-xs-12">
+              <div class="box box-primary">
+                <div class="box-header with-border">
+                  <button onclick="pindahKonten('input')" class="btn btn-primary btn-sm"><i class="fa fa-plus"></i> Tambah Anggota</button>
+                </div>
+                <div class="box-body">
+                  <table class="table table-bordered table-hover table-striped">
+                    <thead>
+                    <tr>
+                      <th style="width: 40px; text-align: center;">No</th>
+                      <th>Nama Lengkap</th>
+                      <th>Alamat Email</th>
+                      <th>Status Jabatan</th>
+                      <th style="width: 80px; text-align: center;">Aksi</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                      <td style="text-align: center;">1</td>
+                      <td>Aris Budiman</td>
+                      <td>aris.budiman@company.id</td>
+                      <td>Project Manager</td>
+                      <td style="text-align: center;">
+                        <a href="#" class="btn btn-warning btn-xs"><i class="fa fa-edit"></i></a>
+                        <a href="#" class="btn btn-danger btn-xs"><i class="fa fa-trash"></i></a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="text-align: center;">2</td>
+                      <td>Citra Lestari</td>
+                      <td>citra.lestari@techmail.com</td>
+                      <td>System Analyst</td>
+                      <td style="text-align: center;">
+                        <a href="#" class="btn btn-warning btn-xs"><i class="fa fa-edit"></i></a>
+                        <a href="#" class="btn btn-danger btn-xs"><i class="fa fa-trash"></i></a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="text-align: center;">3</td>
+                      <td>Dimas Prabowo</td>
+                      <td>dimas.prabowo@workspace.net</td>
+                      <td>DevOps Engineer</td>
+                      <td style="text-align: center;">
+                        <a href="#" class="btn btn-warning btn-xs"><i class="fa fa-edit"></i></a>
+                        <a href="#" class="btn btn-danger btn-xs"><i class="fa fa-trash"></i></a>
+                      </td>
+                    </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="konten-input" style="display: none;">
+        <section class="content-header">
+          <h1>Input Data Pengunjung <small>Tambah Data Baru</small></h1>
+          <ol class="breadcrumb">
+            <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
+            <li class="active">Tambah Data</li>
+          </ol>
+        </section>
+
+        <section class="content">
+          <div class="row">
+            <div class="col-md-6 col-xs-12">
+              <div class="box box-primary">
+                <div class="box-header with-border">
+                  <h3 class="box-title">Form Anggota</h3>
+                </div>
+                <form role="form" onsubmit="event.preventDefault(); alert('Data Berhasil Disimpan!'); pindahKonten('tampil');">
+                  <div class="box-body">
+                    <div class="form-group">
+                      <label>Nama <span>*</span></label>
+                      <input type="text" class="form-control" placeholder="Masukkan nama" required>
+                    </div>
+                    <div class="form-group">
+                      <label>Gender <span>*</span></label><br>
+                      <label class="radio-inline"><input type="radio" name="gender" required> Laki-laki</label>
+                      <label class="radio-inline"><input type="radio" name="gender"> Perempuan</label>
+                    </div>
+                    <div class="form-group">
+                      <label>Alamat <span>*</span></label>
+                      <textarea class="form-control" rows="3" placeholder="Masukkan alamat" required></textarea>
+                    </div>
+                    <div class="form-group">
+                      <label>Email <span>*</span></label>
+                      <input type="email" class="form-control" placeholder="Masukkan email" required>
+                    </div>
+                  </div>
+                  <div class="box-footer">
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                    <button type="reset" class="btn btn-default">Reset</button>
+                    <button type="button" onclick="pindahKonten('tampil')" class="btn btn-success pull-right">Lihat Data</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+    <footer class="main-footer">
+      <div class="pull-right hidden-xs"><b>Version</b> 2.4.5</div>
+      <strong>Copyright &copy; 2026 <a href="#">Sistem Informasi</a>.</strong> All rights reserved.
+    </footer>
+  </div>
 
-    <script>
-    function bukaHalaman(namaHalaman) {
-        if (namaHalaman === 'input') {
-            document.getElementById('halaman-tampil').style.display = 'none';
-            document.getElementById('halaman-input').style.display = 'block';
-            document.getElementById('menu-input').classList.add('active');
-            document.getElementById('menu-tampil').classList.remove('active');
-            document.getElementById('menu-dashboard').classList.remove('active');
-        } else {
-            document.getElementById('halaman-tampil').style.display = 'block';
-            document.getElementById('halaman-input').style.display = 'none';
-            document.getElementById('menu-input').classList.remove('active');
-            document.getElementById('menu-tampil').classList.add('active');
-            document.getElementById('menu-dashboard').classList.add('active');
-        }
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+
+  <script>
+    // 1. Fungsi ketika menekan tombol Login
+    function aksiLogin() {
+      var userKetik = document.getElementById('input-username').value;
+      
+      // Mengubah nama profil di pojok kanan atas & sidebar sesuai teks login
+      document.getElementById('nama-user-top').innerText = userKetik ? userKetik : "Suherlin";
+      document.getElementById('nama-user-side').innerText = userKetik ? userKetik : "Suherlin";
+
+      // Sembunyikan halaman Box Login, tampilkan halaman Dashboard Utama
+      document.getElementById('wrapper-login').style.display = 'none';
+      document.getElementById('wrapper-dashboard').style.display = 'block';
+      
+      // Sesuaikan layout body dari "Halaman Login" menjadi "Halaman Dashboard Skin Biru"
+      document.body.className = "hold-transition skin-blue sidebar-mini";
+      
+      pindahKonten('tampil');
     }
-    </script>
-</body>
 
+    // 2. Fungsi ketika menekan tombol Logout
+    function aksiLogout() {
+      var konfirmasi = confirm("Apakah Anda yakin ingin keluar dari sistem?");
+      if (konfirmasi) {
+        // Sembunyikan Dashboard Utama, munculkan kembali Box Login
+        document.getElementById('wrapper-dashboard').style.display = 'none';
+        document.getElementById('wrapper-login').style.display = 'block';
+        
+        // Kembalikan background abu-abu khas login page
+        document.body.className = "hold-transition login-box-bg";
+        
+        // Bersihkan isian form login sebelumnya
+        document.getElementById('input-username').value = "";
+        document.getElementById('input-password').value = "";
+      }
+    }
+
+    // 3. Fungsi Navigasi Menu Sidebar Konten
+    function pindahKonten(target) {
+      if(target === 'input') {
+        document.getElementById('konten-tampil').style.display = 'none';
+        document.getElementById('konten-input').style.display = 'block';
+        document.getElementById('m-input').classList.add('active');
+        document.getElementById('m-tampil').classList.remove('active');
+        document.getElementById('m-dashboard').classList.remove('active');
+      } else {
+        document.getElementById('konten-tampil').style.display = 'block';
+        document.getElementById('konten-input').style.display = 'none';
+        document.getElementById('m-input').classList.remove('active');
+        document.getElementById('m-tampil').classList.add('active');
+        document.getElementById('m-dashboard').classList.add('active');
+      }
+    }
+  </script>
+</body>
 </html>
